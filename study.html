@@ -1,0 +1,35 @@
+---
+layout: default
+title: study.
+footer: Study Notes
+nav: study
+permalink: /study/
+scripts: [/assets/js/filter.js]
+---
+<section class="section">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2 class="sec-title"><span class="num">S</span>공부 <span class="en">Study Notes</span></h2>
+    <p class="sec-desc">공부하면서 정리한 내용입니다. 나중에 다시 보려고 쓰는 노트에 가까워요.</p>
+  </div>
+
+  {%- comment -%} 카테고리 버튼: 글에 쓰인 카테고리를 자동으로 모읍니다 {%- endcomment -%}
+  {%- assign cats = site.posts | map: 'category' | compact | uniq -%}
+  <div class="filters" role="group" aria-label="카테고리">
+    <button type="button" class="on" data-cat="all">전체</button>
+    {%- for c in cats %}<button type="button" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+  </div>
+
+  <div class="notes">
+    {%- for post in site.posts %}
+    <a class="note" href="{{ post.url | relative_url }}" data-cat="{{ post.category }}">
+      <span class="date">{{ post.date | date: '%Y.%m.%d' }}</span>
+      <span class="cat">{{ post.category }}</span>
+      <span class="main">
+        <span class="t">{{ post.title }}</span>
+        <span class="s">{{ post.summary | default: post.excerpt | strip_html | truncate: 90 }}</span>
+      </span>
+    </a>
+    {%- endfor %}
+    <p class="empty" hidden>이 분류의 글이 아직 없어요.</p>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article>
+  <header class="doc-head">
+    <div class="doc-meta">
+      <span>{{ page.code }}</span>
+      {% if page.date %}<span>{{ page.date | date: '%Y.%m.%d' }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="sum">{{ page.summary }}</p>{% endif %}
+    {%- if page.specs %}
+    <div class="pins">
+      {%- for s in page.specs %}<div><span class="k">{{ s[0] }}</span><span>{{ s[1] }}</span></div>{% endfor %}
+    </div>
+    {%- endif %}
+  </header>
+  {% if page.image %}<div class="doc-cover"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}"></div>{% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <nav class="doc-nav">
+    <a href="{{ '/projects/' | relative_url }}">← 프로젝트 목록</a>
+    {% if page.repo %}<a class="next" href="{{ page.repo }}">소스 코드 (GitHub) →</a>{% endif %}
+  </nav>
+</article>

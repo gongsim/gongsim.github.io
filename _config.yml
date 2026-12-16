@@ -1,0 +1,43 @@
+# ── 사이트 기본 정보 ─────────────────────────────
+title: GONGSIM-01
+tagline: 공심의 공부 · 만들기 기록
+author: 공심
+description: 전자공학을 공부하면서 아두이노, ESP 같은 보드로 만든 것들과 공부 노트를 정리하는 블로그
+lang: ko
+
+# 강조 색 (예시 시안의 옵션: #15803D 초록 · #B45309 주황 · #1D4ED8 파랑 · #1C1917 검정)
+accent: "#15803D"
+
+# 연락처 (프로필 페이지 하단에 표시)
+email: "[이메일]"
+github_username: gongsim
+
+# ── GitHub Pages 설정 (건드리지 않아도 됨) ──────────
+url: "https://gongsim.github.io"
+baseurl: ""
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: /study/:year/:month/:day/:title/
+timezone: Asia/Seoul
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <style>:root { --accent: {{ site.accent | default: '#15803D' }}; }</style>
+  {% feed_meta %}
+</head>
+<body>
+  <div class="grid-bg">
+    <div class="sheet">
+      {% include header.html %}
+      <main>
+        {{ content }}
+      </main>
+      <footer class="site-footer">
+        <span>{%- assign footer = page.footer -%}{%- if page.collection == 'posts' -%}{%- assign footer = 'Study Notes' -%}{%- elsif page.collection == 'projects' -%}{%- assign footer = 'Projects · ' | append: page.code -%}{%- endif -%}{{ site.title }} · {{ footer | default: page.title }}</span>
+        <span>© {{ 'now' | date: '%Y' }} {{ site.author }}</span>
+      </footer>
+    </div>
+  </div>
+  {% if page.scripts %}{% for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>{% endfor %}{% endif %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+---
+layout: default
+title: projects.
+footer: Projects
+nav: projects
+permalink: /projects/
+---
+<section class="section">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2 class="sec-title"><span class="num">P</span>프로젝트 <span class="en">Application Notes</span></h2>
+    <p class="sec-desc">직접 만든 것들의 기록입니다. 하드웨어 구성과 펌웨어, 막혔던 부분까지 같이 적어 둡니다.</p>
+  </div>
+  <div class="cards">
+    {%- assign projects = site.projects | sort: 'code' -%}
+    {%- for pj in projects %}
+    {%- if pj.wip %}
+    <article class="card wip">
+      <span class="meta">{{ pj.code }}{% if pj.when %} · {{ pj.when }}{% endif %}</span>
+      <h3>{{ pj.title }}</h3>
+      <span class="d">{{ pj.summary }}</span>
+    </article>
+    {%- else %}
+    <article class="card">
+      <div class="card-head"><span>{{ pj.code }}</span><span>{% if pj.date %}{{ pj.date | date: '%Y.%m.%d' }}{% endif %}</span></div>
+      <a class="slot" href="{{ pj.url | relative_url }}" aria-label="{{ pj.title }}">
+        {%- if pj.image %}<img src="{{ pj.image | relative_url }}" alt="{{ pj.title }}">{% else %}{{ pj.image_label | default: '기기 사진 · 회로도' }}{% endif -%}
+      </a>
+      <div class="card-body">
+        <h3><a href="{{ pj.url | relative_url }}">{{ pj.title }}</a></h3>
+        <p>{{ pj.summary }}</p>
+        {%- if pj.specs %}
+        <div class="pins">
+          {%- for s in pj.specs %}<div><span class="k">{{ s[0] }}</span><span>{{ s[1] }}</span></div>{% endfor %}
+        </div>
+        {%- endif %}
+        <a class="more" href="{{ pj.url | relative_url }}">자세히 보기 →</a>
+      </div>
+    </article>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>

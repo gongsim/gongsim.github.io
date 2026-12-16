@@ -1,0 +1,13 @@
+{%- assign nav = page.nav -%}
+{%- if page.collection == 'posts' -%}{%- assign nav = 'study' -%}{%- elsif page.collection == 'projects' -%}{%- assign nav = 'projects' -%}{%- endif -%}
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <span class="brand-id">{{ site.title }}</span>
+    <span class="brand-tag">{{ site.tagline }}</span>
+  </a>
+  <nav class="site-nav">
+    <a href="{{ '/' | relative_url }}"{% if nav == 'profile' %} class="active" aria-current="page"{% endif %}>profile.</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if nav == 'projects' %} class="active" aria-current="page"{% endif %}>projects.</a>
+    <a href="{{ '/study/' | relative_url }}"{% if nav == 'study' %} class="active" aria-current="page"{% endif %}>study.</a>
+  </nav>
+</header>

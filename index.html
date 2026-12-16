@@ -1,0 +1,49 @@
+---
+layout: default
+title: profile.
+footer: Profile
+nav: profile
+---
+{%- assign p = site.data.profile -%}
+<section class="hero">
+  <div class="hero-text">
+    <div class="status"><span class="dot"></span>{{ p.status }}</div>
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.intro }}</p>
+    <div class="btns">
+      <a class="btn" href="{{ '/projects/' | relative_url }}">만든 것 보기 →</a>
+      <a class="btn" href="{{ '/study/' | relative_url }}">공부 노트 보기 →</a>
+    </div>
+  </div>
+  {% include chip.svg %}
+</section>
+
+<section class="section">
+  <h2 class="sec-title"><span class="num">1</span>기술 <span class="en">Specifications</span></h2>
+  <div class="spec">
+    <div class="spec-row head"><div class="c1">PIN</div><div class="c2">분류</div><div class="c3">내용</div></div>
+    {%- for s in p.skills %}
+    <div class="spec-row"><div class="c1">{{ s.pin }}</div><div class="c2">{{ s.group }}</div><div class="c3">{{ s.items }}</div></div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title"><span class="num">2</span>경력 · 활동 <span class="en">Revision History</span></h2>
+  <div>
+    {%- for e in p.history %}
+    <div class="history-item">
+      <div class="when">{{ e.when }}</div>
+      <div class="body"><div class="t">{{ e.title }}</div><div class="d">{{ e.desc }}</div></div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="sec-title"><span class="num">3</span>연락처 <span class="en">Contact</span></h2>
+  <div class="kv">
+    <div><span class="k">MAIL</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+    <div><span class="k">GITHUB</span><a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a></div>
+  </div>
+</section>
