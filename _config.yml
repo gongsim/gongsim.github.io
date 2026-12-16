@@ -1,5 +1,5 @@
 # ── 사이트 기본 정보 ─────────────────────────────
-title: GONGSIM-01
+title: GONGSIM
 tagline: 공심의 공부 · 만들기 기록
 author: 공심
 description: 전자공학을 공부하면서 아두이노, ESP 같은 보드로 만든 것들과 공부 노트를 정리하는 블로그
@@ -9,7 +9,7 @@ lang: ko
 accent: "#15803D"
 
 # 연락처 (프로필 페이지 하단에 표시)
-email: "[이메일]"
+email: "robotmmm47@gmail.com"
 github_username: gongsim
 
 # ── GitHub Pages 설정 (건드리지 않아도 됨) ──────────
