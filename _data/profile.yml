@@ -4,22 +4,21 @@
 name: 공심
 status: "STATUS: ACTIVE · REV 2026"
 intro: >-
-  전자공학을 공부하면서 아두이노, ESP 같은 보드로 이것저것 만들고 있어요.
-  공부한 내용과 만든 것들을 여기에 정리해서 공유합니다.
+  전자공학을 전공하며 알고리즘, CS, 임베디드 개발을 공부하고 있습니다.
+  아두이노나 ESP 같은 보드로 직접 무언가를 만드는 과정과 개발 지식을 기록합니다.
 
 # 1. 기술 (Specifications)
 skills:
   - { pin: "01", group: "MCU",      items: "Arduino · ESP32 · STM32 · RaspberryPi · JetsonNano" }
   - { pin: "02", group: "언어",     items: "C · C++ · Python" }
-  - { pin: "03", group: "통신",     items: "[UART · I2C · SPI · Wi-Fi]" }
-  - { pin: "04", group: "하드웨어", items: "[회로 설계 · 납땜 · 계측 장비]" }
-  - { pin: "05", group: "CS",       items: "알고리즘 · 자료구조 · 네트워크" }
+  - { pin: "03", group: "하드웨어", items: "납땜 · 3D모델링 · 조립" }
+  - { pin: "04", group: "CS",       items: "알고리즘 · 자료구조 · 네트워크" }
 
 # 2. 경력 · 활동 (Revision History)
 history:
-  - when: "2026.5 – 현재"
-    title: "MNID 연구실 학부연구생"
-    desc: "Physical AI / Embedded Systems 연구"
   - when: "2022.01 – 현재"
     title: "로봇·코딩학원 강사"
     desc: "로봇 교구 수업, 정보올림피아드 준비반, 과학고·과학고 준비반 지도"
+  - when: "2026.5 – 현재"
+    title: "MNID 연구실 학부연구생"
+    desc: "Physical AI / Embedded Systems 연구"
