@@ -12,8 +12,9 @@ scripts: [/assets/js/filter.js]
     <p class="sec-desc">공부하면서 정리한 내용입니다. 나중에 다시 보려고 쓰는 노트에 가까워요.</p>
   </div>
 
-  {%- comment -%} 카테고리 버튼: 글에 쓰인 카테고리를 자동으로 모읍니다 {%- endcomment -%}
-  {%- assign cats = site.posts | map: 'category' | compact | uniq -%}
+  {%- comment -%} 카테고리 버튼: _config.yml의 study_categories + 글에만 있는 분류 {%- endcomment -%}
+  {%- assign post_cats = site.posts | map: 'category' | compact | uniq -%}
+  {%- assign cats = site.study_categories | default: empty | concat: post_cats | uniq -%}
   <div class="filters" role="group" aria-label="카테고리">
     <button type="button" class="on" data-cat="all">전체</button>
     {%- for c in cats %}<button type="button" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
