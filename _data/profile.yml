@@ -9,7 +9,7 @@ intro: >-
 
 # 1. 기술 (Specifications)
 skills:
-  - { pin: "01", group: "MCU",      items: "Arduino · ESP32 · [STM32 등]" }
+  - { pin: "01", group: "MCU",      items: "Arduino · ESP32 · STM32 · RaspberryPi · JetsonNano" }
   - { pin: "02", group: "언어",     items: "C · C++ · Python" }
   - { pin: "03", group: "통신",     items: "[UART · I2C · SPI · Wi-Fi]" }
   - { pin: "04", group: "하드웨어", items: "[회로 설계 · 납땜 · 계측 장비]" }
@@ -17,15 +17,9 @@ skills:
 
 # 2. 경력 · 활동 (Revision History)
 history:
-  - when: "[기간] – 현재"
-    title: "반도체공정 연구실 학부연구생"
-    desc: "[하는 일 한두 줄]"
-  - when: "[시작 연도] – 현재"
+  - when: "2026.5 – 현재"
+    title: "MNID 연구실 학부연구생"
+    desc: "Physical AI / Embedded Systems 연구"
+  - when: "2022.01 – 현재"
     title: "로봇·코딩학원 강사"
     desc: "로봇 교구 수업, 정보올림피아드 준비반, 과학고·과학고 준비반 지도"
-  - when: "[연도]"
-    title: "학술 논문 제2저자"
-    desc: "[논문 제목] · [학회/저널명]"
-  - when: "[연도]"
-    title: "[수상 / 자격증]"
-    desc: "[내용]"
